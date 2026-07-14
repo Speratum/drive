@@ -1,0 +1,863 @@
+{
+    "is_dir": true,
+    "items": [
+        {
+            "child_count": 6,
+            "children": [
+                {
+                    "child_count": 5,
+                    "children": [
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:04",
+                            "name": "高中新课程学习指导 化学 必修 第一册 配人教版.7z",
+                            "path": "学习指导/化学/高中新课程学习指导 化学 必修 第一册 配人教版.7z",
+                            "size": 29028205,
+                            "size_str": "27.68 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:05",
+                            "name": "高中新课程学习指导 化学 必修 第二册 配人教版.7z",
+                            "path": "学习指导/化学/高中新课程学习指导 化学 必修 第二册 配人教版.7z",
+                            "size": 34015121,
+                            "size_str": "32.44 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:05",
+                            "name": "高中新课程学习指导 化学 选择性必修1 化学反应原理 配人教版.7z",
+                            "path": "学习指导/化学/高中新课程学习指导 化学 选择性必修1 化学反应原理 配人教版.7z",
+                            "size": 27588943,
+                            "size_str": "26.31 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:05",
+                            "name": "高中新课程学习指导 化学 选择性必修2 物质结构与性质 配人教版.7z",
+                            "path": "学习指导/化学/高中新课程学习指导 化学 选择性必修2 物质结构与性质 配人教版.7z",
+                            "size": 20542535,
+                            "size_str": "19.59 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:05",
+                            "name": "高中新课程学习指导 化学 选择性必修3 有机化学基础 配人教版.7z",
+                            "path": "学习指导/化学/高中新课程学习指导 化学 选择性必修3 有机化学基础 配人教版.7z",
+                            "size": 47770360,
+                            "size_str": "45.56 MB"
+                        }
+                    ],
+                    "icon": "file",
+                    "is_dir": true,
+                    "modified": "2026-07-14 10:06",
+                    "name": "化学",
+                    "path": "学习指导/化学",
+                    "size": 0,
+                    "size_str": "-"
+                },
+                {
+                    "child_count": 5,
+                    "children": [
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:08",
+                            "name": "高中新课程学习指导 数学 必修 第一册 配人教A版.7z",
+                            "path": "学习指导/数学/高中新课程学习指导 数学 必修 第一册 配人教A版.7z",
+                            "size": 51363437,
+                            "size_str": "48.98 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:08",
+                            "name": "高中新课程学习指导 数学 必修 第二册 配人教A版.7z",
+                            "path": "学习指导/数学/高中新课程学习指导 数学 必修 第二册 配人教A版.7z",
+                            "size": 49552910,
+                            "size_str": "47.26 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:08",
+                            "name": "高中新课程学习指导 数学 选择性必修第一册 配人教A版.7z",
+                            "path": "学习指导/数学/高中新课程学习指导 数学 选择性必修第一册 配人教A版.7z",
+                            "size": 25974649,
+                            "size_str": "24.77 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:08",
+                            "name": "高中新课程学习指导 数学 选择性必修第三册 配人教A版.7z",
+                            "path": "学习指导/数学/高中新课程学习指导 数学 选择性必修第三册 配人教A版.7z",
+                            "size": 17938274,
+                            "size_str": "17.11 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:08",
+                            "name": "高中新课程学习指导 数学 选择性必修第二册 配人教A版.7z",
+                            "path": "学习指导/数学/高中新课程学习指导 数学 选择性必修第二册 配人教A版.7z",
+                            "size": 16586503,
+                            "size_str": "15.82 MB"
+                        }
+                    ],
+                    "icon": "file",
+                    "is_dir": true,
+                    "modified": "2026-07-14 10:08",
+                    "name": "数学",
+                    "path": "学习指导/数学",
+                    "size": 0,
+                    "size_str": "-"
+                },
+                {
+                    "child_count": 6,
+                    "children": [
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 09:59",
+                            "name": "高中新课程学习指导 物理 必修 第一册 配人教版.7z",
+                            "path": "学习指导/物理/高中新课程学习指导 物理 必修 第一册 配人教版.7z",
+                            "size": 43853193,
+                            "size_str": "41.82 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:00",
+                            "name": "高中新课程学习指导 物理 必修 第三册 配人教版.7z",
+                            "path": "学习指导/物理/高中新课程学习指导 物理 必修 第三册 配人教版.7z",
+                            "size": 66732266,
+                            "size_str": "63.64 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 09:58",
+                            "name": "高中新课程学习指导 物理 必修 第二册 配人教版.7z",
+                            "path": "学习指导/物理/高中新课程学习指导 物理 必修 第二册 配人教版.7z",
+                            "size": 37071157,
+                            "size_str": "35.35 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:01",
+                            "name": "高中新课程学习指导 物理 选择性必修第一册 配人教版.7z",
+                            "path": "学习指导/物理/高中新课程学习指导 物理 选择性必修第一册 配人教版.7z",
+                            "size": 31266003,
+                            "size_str": "29.82 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:02",
+                            "name": "高中新课程学习指导 物理 选择性必修第三册 配人教版.7z",
+                            "path": "学习指导/物理/高中新课程学习指导 物理 选择性必修第三册 配人教版.7z",
+                            "size": 34447417,
+                            "size_str": "32.85 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:02",
+                            "name": "高中新课程学习指导 物理 选择性必修第二册 配人教版.7z",
+                            "path": "学习指导/物理/高中新课程学习指导 物理 选择性必修第二册 配人教版.7z",
+                            "size": 39689475,
+                            "size_str": "37.85 MB"
+                        }
+                    ],
+                    "icon": "file",
+                    "is_dir": true,
+                    "modified": "2026-07-14 10:02",
+                    "name": "物理",
+                    "path": "学习指导/物理",
+                    "size": 0,
+                    "size_str": "-"
+                },
+                {
+                    "child_count": 5,
+                    "children": [
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:07",
+                            "name": "高中新课程学习指导 生物学 必修1 分子与细胞 配人教版.7z",
+                            "path": "学习指导/生物/高中新课程学习指导 生物学 必修1 分子与细胞 配人教版.7z",
+                            "size": 39885307,
+                            "size_str": "38.04 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:07",
+                            "name": "高中新课程学习指导 生物学 必修2 遗传与进化 配人教版.7z",
+                            "path": "学习指导/生物/高中新课程学习指导 生物学 必修2 遗传与进化 配人教版.7z",
+                            "size": 36930205,
+                            "size_str": "35.22 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:07",
+                            "name": "高中新课程学习指导 生物学 选择性必修1 稳态与调节 配人教版.7z",
+                            "path": "学习指导/生物/高中新课程学习指导 生物学 选择性必修1 稳态与调节 配人教版.7z",
+                            "size": 25106646,
+                            "size_str": "23.94 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:07",
+                            "name": "高中新课程学习指导 生物学 选择性必修2 生物与环境 配人教版.7z",
+                            "path": "学习指导/生物/高中新课程学习指导 生物学 选择性必修2 生物与环境 配人教版.7z",
+                            "size": 19764380,
+                            "size_str": "18.85 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:07",
+                            "name": "高中新课程学习指导 生物学 选择性必修3 生物技术与工程 配人教版.7z",
+                            "path": "学习指导/生物/高中新课程学习指导 生物学 选择性必修3 生物技术与工程 配人教版.7z",
+                            "size": 27110089,
+                            "size_str": "25.85 MB"
+                        }
+                    ],
+                    "icon": "file",
+                    "is_dir": true,
+                    "modified": "2026-07-14 10:07",
+                    "name": "生物",
+                    "path": "学习指导/生物",
+                    "size": 0,
+                    "size_str": "-"
+                },
+                {
+                    "child_count": 0,
+                    "children": [
+                    ],
+                    "icon": "file",
+                    "is_dir": true,
+                    "modified": "2026-07-13 21:14",
+                    "name": "英语",
+                    "path": "学习指导/英语",
+                    "size": 0,
+                    "size_str": "-"
+                },
+                {
+                    "child_count": 4,
+                    "children": [
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:03",
+                            "name": "高中新课程学习指导 语文 必修 下册 配人教版.7z",
+                            "path": "学习指导/语文/高中新课程学习指导 语文 必修 下册 配人教版.7z",
+                            "size": 22319934,
+                            "size_str": "21.29 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:03",
+                            "name": "高中新课程学习指导 语文 选择性必修上册 配人教版.7z",
+                            "path": "学习指导/语文/高中新课程学习指导 语文 选择性必修上册 配人教版.7z",
+                            "size": 15599562,
+                            "size_str": "14.88 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:03",
+                            "name": "高中新课程学习指导 语文 选择性必修下册 配人教版.7z",
+                            "path": "学习指导/语文/高中新课程学习指导 语文 选择性必修下册 配人教版.7z",
+                            "size": 18259925,
+                            "size_str": "17.41 MB"
+                        },
+                        {
+                            "icon": "archive",
+                            "is_dir": false,
+                            "modified": "2026-07-14 10:03",
+                            "name": "高中新课程学习指导 语文 选择性必修中册 配人教版.7z",
+                            "path": "学习指导/语文/高中新课程学习指导 语文 选择性必修中册 配人教版.7z",
+                            "size": 17058676,
+                            "size_str": "16.27 MB"
+                        }
+                    ],
+                    "icon": "file",
+                    "is_dir": true,
+                    "modified": "2026-07-14 10:04",
+                    "name": "语文",
+                    "path": "学习指导/语文",
+                    "size": 0,
+                    "size_str": "-"
+                }
+            ],
+            "icon": "file",
+            "is_dir": true,
+            "modified": "2026-07-13 21:15",
+            "name": "学习指导",
+            "path": "学习指导",
+            "size": 0,
+            "size_str": "-"
+        },
+        {
+            "child_count": 15,
+            "children": [
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-12 23:27",
+                    "name": "功与功率（第一节）.pdf",
+                    "path": "物理/功与功率（第一节）.pdf",
+                    "size": 3719287,
+                    "size_str": "3.55 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-12 23:27",
+                    "name": "功与功率（第三节）.pdf",
+                    "path": "物理/功与功率（第三节）.pdf",
+                    "size": 2573362,
+                    "size_str": "2.45 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-12 23:27",
+                    "name": "功与功率（第二节）.pdf",
+                    "path": "物理/功与功率（第二节）.pdf",
+                    "size": 1130737,
+                    "size_str": "1.08 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-12 23:27",
+                    "name": "功与功率，重力势能习题课.pdf",
+                    "path": "物理/功与功率，重力势能习题课.pdf",
+                    "size": 1385235,
+                    "size_str": "1.32 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-28 01:15",
+                    "name": "功能关系与能量守恒定律（修改版）.pdf",
+                    "path": "物理/功能关系与能量守恒定律（修改版）.pdf",
+                    "size": 2310989,
+                    "size_str": "2.20 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-12 23:27",
+                    "name": "动能定理（第一节）.pdf",
+                    "path": "物理/动能定理（第一节）.pdf",
+                    "size": 1090010,
+                    "size_str": "1.04 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-05-21 22:37",
+                    "name": "库仑力（相似三角形解决电摆问题）.pdf",
+                    "path": "物理/库仑力（相似三角形解决电摆问题）.pdf",
+                    "size": 217263,
+                    "size_str": "212.17 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:28",
+                    "name": "抛体运动.docx",
+                    "path": "物理/抛体运动.docx",
+                    "size": 1567642,
+                    "size_str": "1.50 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-05-11 00:32",
+                    "name": "机械能守恒定律习题课.pdf",
+                    "path": "物理/机械能守恒定律习题课.pdf",
+                    "size": 1085302,
+                    "size_str": "1.04 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-05-04 09:08",
+                    "name": "河南濮阳市第一高级中学2025-2026学年高一下学期4月月考物理试题.pdf",
+                    "path": "物理/河南濮阳市第一高级中学2025-2026学年高一下学期4月月考物理试题.pdf",
+                    "size": 4092658,
+                    "size_str": "3.90 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-05-08 22:42",
+                    "name": "电荷.pdf",
+                    "path": "物理/电荷.pdf",
+                    "size": 635508,
+                    "size_str": "620.61 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-05-21 22:37",
+                    "name": "第三次质量检测高中物理考点总结（参考）.docx",
+                    "path": "物理/第三次质量检测高中物理考点总结（参考）.docx",
+                    "size": 12329,
+                    "size_str": "12.04 KB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:29",
+                    "name": "第六章 圆周运动复习卷(3).pdf",
+                    "path": "物理/第六章 圆周运动复习卷(3).pdf",
+                    "size": 2521101,
+                    "size_str": "2.40 MB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-26 23:08",
+                    "name": "虚功原理.pdf",
+                    "path": "物理/虚功原理.pdf",
+                    "size": 522617,
+                    "size_str": "510.37 KB"
+                },
+                {
+                    "icon": "pdf",
+                    "is_dir": false,
+                    "modified": "2026-04-12 23:27",
+                    "name": "重力势能.pdf",
+                    "path": "物理/重力势能.pdf",
+                    "size": 3258024,
+                    "size_str": "3.11 MB"
+                }
+            ],
+            "icon": "file",
+            "is_dir": true,
+            "modified": "2026-06-19 09:32",
+            "name": "物理",
+            "path": "物理",
+            "size": 0,
+            "size_str": "-"
+        },
+        {
+            "child_count": 3,
+            "children": [
+                {
+                    "child_count": 6,
+                    "children": [
+                        {
+                            "child_count": 6,
+                            "children": [
+                                {
+                                    "child_count": 3,
+                                    "children": [
+                                        {
+                                            "icon": "pdf",
+                                            "is_dir": false,
+                                            "modified": "2025-10-08 10:45",
+                                            "name": "How to start a conversation_ 8 tips for...pdf",
+                                            "path": "英语/新未来大学英语读写译1/unit 1/Extensive reading materials/How to start a conversation_ 8 tips for...pdf",
+                                            "size": 2864408,
+                                            "size_str": "2.73 MB"
+                                        },
+                                        {
+                                            "icon": "ppt",
+                                            "is_dir": false,
+                                            "modified": "2025-11-08 17:06",
+                                            "name": "Unit 1 Text A 课后作文范文.pptx",
+                                            "path": "英语/新未来大学英语读写译1/unit 1/Extensive reading materials/Unit 1 Text A 课后作文范文.pptx",
+                                            "size": 54947,
+                                            "size_str": "53.66 KB"
+                                        },
+                                        {
+                                            "icon": "pdf",
+                                            "is_dir": false,
+                                            "modified": "2025-10-15 21:11",
+                                            "name": "Will Traditional Colleges ... .pdf",
+                                            "path": "英语/新未来大学英语读写译1/unit 1/Extensive reading materials/Will Traditional Colleges ... .pdf",
+                                            "size": 718804,
+                                            "size_str": "701.96 KB"
+                                        }
+                                    ],
+                                    "icon": "file",
+                                    "is_dir": true,
+                                    "modified": "2026-06-19 09:31",
+                                    "name": "Extensive reading materials",
+                                    "path": "英语/新未来大学英语读写译1/unit 1/Extensive reading materials",
+                                    "size": 0,
+                                    "size_str": "-"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-10-09 20:26",
+                                    "name": "Language points in Episode 1 on P8-9.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 1/Language points in Episode 1 on P8-9.pptx",
+                                    "size": 123500,
+                                    "size_str": "120.61 KB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-09-09 18:00",
+                                    "name": "W1.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 1/W1.pptx",
+                                    "size": 3689237,
+                                    "size_str": "3.52 MB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-10-19 21:00",
+                                    "name": "W2.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 1/W2.pptx",
+                                    "size": 1813101,
+                                    "size_str": "1.73 MB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-10-29 20:16",
+                                    "name": "W3 Unit 1 Section 2.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 1/W3 Unit 1 Section 2.pptx",
+                                    "size": 671678,
+                                    "size_str": "655.94 KB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-10-30 06:52",
+                                    "name": "W4 Unit 1 Text A Language points.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 1/W4 Unit 1 Text A Language points.pptx",
+                                    "size": 1083363,
+                                    "size_str": "1.03 MB"
+                                }
+                            ],
+                            "icon": "file",
+                            "is_dir": true,
+                            "modified": "2026-06-19 09:31",
+                            "name": "unit 1",
+                            "path": "英语/新未来大学英语读写译1/unit 1",
+                            "size": 0,
+                            "size_str": "-"
+                        },
+                        {
+                            "child_count": 4,
+                            "children": [
+                                {
+                                    "child_count": 3,
+                                    "children": [
+                                        {
+                                            "icon": "pdf",
+                                            "is_dir": false,
+                                            "modified": "2025-11-04 19:33",
+                                            "name": "Culture Shock  International Students.pdf",
+                                            "path": "英语/新未来大学英语读写译1/unit 2/extensive reading/Culture Shock  International Students.pdf",
+                                            "size": 1397612,
+                                            "size_str": "1.33 MB"
+                                        },
+                                        {
+                                            "icon": "pdf",
+                                            "is_dir": false,
+                                            "modified": "2025-10-26 17:02",
+                                            "name": "How to Politely Correct Someone .pdf",
+                                            "path": "英语/新未来大学英语读写译1/unit 2/extensive reading/How to Politely Correct Someone .pdf",
+                                            "size": 530446,
+                                            "size_str": "518.01 KB"
+                                        },
+                                        {
+                                            "icon": "pdf",
+                                            "is_dir": false,
+                                            "modified": "2025-11-25 22:42",
+                                            "name": "Phrases for Asking and Giving Opinions.pdf",
+                                            "path": "英语/新未来大学英语读写译1/unit 2/extensive reading/Phrases for Asking and Giving Opinions.pdf",
+                                            "size": 562691,
+                                            "size_str": "549.50 KB"
+                                        }
+                                    ],
+                                    "icon": "file",
+                                    "is_dir": true,
+                                    "modified": "2026-06-19 09:31",
+                                    "name": "extensive reading",
+                                    "path": "英语/新未来大学英语读写译1/unit 2/extensive reading",
+                                    "size": 0,
+                                    "size_str": "-"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-11-13 21:35",
+                                    "name": "W5 Unit 2 Section 1.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 2/W5 Unit 2 Section 1.pptx",
+                                    "size": 2002332,
+                                    "size_str": "1.91 MB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-11-23 12:37",
+                                    "name": "W6 Unit 2 section 2 Text A 第一次.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 2/W6 Unit 2 section 2 Text A 第一次.pptx",
+                                    "size": 2056280,
+                                    "size_str": "1.96 MB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-11-23 12:29",
+                                    "name": "W7 Unit 2 section 2 Text A 第二次.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 2/W7 Unit 2 section 2 Text A 第二次.pptx",
+                                    "size": 163952,
+                                    "size_str": "160.11 KB"
+                                }
+                            ],
+                            "icon": "file",
+                            "is_dir": true,
+                            "modified": "2026-06-19 09:31",
+                            "name": "unit 2",
+                            "path": "英语/新未来大学英语读写译1/unit 2",
+                            "size": 0,
+                            "size_str": "-"
+                        },
+                        {
+                            "child_count": 4,
+                            "children": [
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-12-25 21:16",
+                                    "name": "W10 Unit 4 Section 2 Text A periond 1.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 4/W10 Unit 4 Section 2 Text A periond 1.pptx",
+                                    "size": 1346942,
+                                    "size_str": "1.28 MB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2026-01-03 21:35",
+                                    "name": "W11 Unit 4 Section 2 Text A periond 2.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 4/W11 Unit 4 Section 2 Text A periond 2.pptx",
+                                    "size": 995212,
+                                    "size_str": "971.89 KB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-12-13 12:32",
+                                    "name": "W8 Unit 4 Section1, episode 1.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 4/W8 Unit 4 Section1, episode 1.pptx",
+                                    "size": 5775902,
+                                    "size_str": "5.51 MB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2025-12-25 20:54",
+                                    "name": "W9 Unit 4 Section1, episode 2.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 4/W9 Unit 4 Section1, episode 2.pptx",
+                                    "size": 1224819,
+                                    "size_str": "1.17 MB"
+                                }
+                            ],
+                            "icon": "file",
+                            "is_dir": true,
+                            "modified": "2026-06-19 09:31",
+                            "name": "unit 4",
+                            "path": "英语/新未来大学英语读写译1/unit 4",
+                            "size": 0,
+                            "size_str": "-"
+                        },
+                        {
+                            "child_count": 3,
+                            "children": [
+                                {
+                                    "icon": "pdf",
+                                    "is_dir": false,
+                                    "modified": "2026-01-01 20:01",
+                                    "name": "2025.6 CET-4第二套.pdf",
+                                    "path": "英语/新未来大学英语读写译1/unit 6/2025.6 CET-4第二套.pdf",
+                                    "size": 629697,
+                                    "size_str": "614.94 KB"
+                                },
+                                {
+                                    "icon": "pdf",
+                                    "is_dir": false,
+                                    "modified": "2025-12-28 12:46",
+                                    "name": "The Life and History of Jesus Christ.pdf",
+                                    "path": "英语/新未来大学英语读写译1/unit 6/The Life and History of Jesus Christ.pdf",
+                                    "size": 1199135,
+                                    "size_str": "1.14 MB"
+                                },
+                                {
+                                    "icon": "ppt",
+                                    "is_dir": false,
+                                    "modified": "2026-01-08 18:26",
+                                    "name": "W12 U6 Section 2 Text A period 1.pptx",
+                                    "path": "英语/新未来大学英语读写译1/unit 6/W12 U6 Section 2 Text A period 1.pptx",
+                                    "size": 10491313,
+                                    "size_str": "10.01 MB"
+                                }
+                            ],
+                            "icon": "file",
+                            "is_dir": true,
+                            "modified": "2026-06-19 09:31",
+                            "name": "unit 6",
+                            "path": "英语/新未来大学英语读写译1/unit 6",
+                            "size": 0,
+                            "size_str": "-"
+                        },
+                        {
+                            "icon": "pdf",
+                            "is_dir": false,
+                            "modified": "2025-10-29 18:38",
+                            "name": "123个常见中国成语英译 - Chinadaily.com.pdf",
+                            "path": "英语/新未来大学英语读写译1/123个常见中国成语英译 - Chinadaily.com.pdf",
+                            "size": 1372503,
+                            "size_str": "1.31 MB"
+                        },
+                        {
+                            "icon": "pdf",
+                            "is_dir": false,
+                            "modified": "2025-11-04 18:46",
+                            "name": "International_Students_Cultural_and_Social_Experi.pdf",
+                            "path": "英语/新未来大学英语读写译1/International_Students_Cultural_and_Social_Experi.pdf",
+                            "size": 73978,
+                            "size_str": "72.24 KB"
+                        }
+                    ],
+                    "icon": "file",
+                    "is_dir": true,
+                    "modified": "2026-06-19 09:31",
+                    "name": "新未来大学英语读写译1",
+                    "path": "英语/新未来大学英语读写译1",
+                    "size": 0,
+                    "size_str": "-"
+                },
+                {
+                    "icon": "audio",
+                    "is_dir": false,
+                    "modified": "2026-04-15 17:27",
+                    "name": "4.15 月考英语听力.mp3",
+                    "path": "英语/4.15 月考英语听力.mp3",
+                    "size": 6540219,
+                    "size_str": "6.24 MB"
+                },
+                {
+                    "icon": "ppt",
+                    "is_dir": false,
+                    "modified": "2026-05-06 10:30",
+                    "name": "比赛类-读后续写5.6.pptx",
+                    "path": "英语/比赛类-读后续写5.6.pptx",
+                    "size": 16847710,
+                    "size_str": "16.07 MB"
+                }
+            ],
+            "icon": "file",
+            "is_dir": true,
+            "modified": "2026-06-19 09:31",
+            "name": "英语",
+            "path": "英语",
+            "size": 0,
+            "size_str": "-"
+        },
+        {
+            "child_count": 7,
+            "children": [
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:28",
+                    "name": "10组语言优美的经典人物作文素材.docx",
+                    "path": "语文/10组语言优美的经典人物作文素材.docx",
+                    "size": 10431,
+                    "size_str": "10.19 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:28",
+                    "name": "10组高考满分作文成套模板(1).docx",
+                    "path": "语文/10组高考满分作文成套模板(1).docx",
+                    "size": 12479,
+                    "size_str": "12.19 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:28",
+                    "name": "五大主题议论文名人名言精选.docx",
+                    "path": "语文/五大主题议论文名人名言精选.docx",
+                    "size": 21766,
+                    "size_str": "21.26 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:28",
+                    "name": "五组高考专用·中华传统精神作文素材.docx",
+                    "path": "语文/五组高考专用·中华传统精神作文素材.docx",
+                    "size": 9373,
+                    "size_str": "9.15 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-02-13 10:57",
+                    "name": "文心启航-高一语文阅读素养提升材料.docx",
+                    "path": "语文/文心启航-高一语文阅读素养提升材料.docx",
+                    "size": 266973,
+                    "size_str": "260.72 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:28",
+                    "name": "新时代建设成就作文素材.docx",
+                    "path": "语文/新时代建设成就作文素材.docx",
+                    "size": 7302,
+                    "size_str": "7.13 KB"
+                },
+                {
+                    "icon": "doc",
+                    "is_dir": false,
+                    "modified": "2026-06-19 09:28",
+                    "name": "语文作文.docx",
+                    "path": "语文/语文作文.docx",
+                    "size": 32229,
+                    "size_str": "31.47 KB"
+                }
+            ],
+            "icon": "file",
+            "is_dir": true,
+            "modified": "2026-06-19 09:32",
+            "name": "语文",
+            "path": "语文",
+            "size": 0,
+            "size_str": "-"
+        }
+    ],
+    "name": ".",
+    "path": "",
+    "render_readme": true,
+    "site_subtitle": "Power By ...",
+    "site_title": "202",
+    "theme": 0
+}

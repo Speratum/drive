@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "pinme": {
+      "source": "glitternetwork/pinme",
+      "sourceType": "github",
+      "skillPath": "skills/pinme/SKILL.md",
+      "computedHash": "67107fd235c6a7b965f526c9b116f25b034b9545d9d84f3a4f4c0a389ddff503"
+    },
+    "pinme-auth": {
+      "source": "glitternetwork/pinme",
+      "sourceType": "github",
+      "skillPath": "skills/pinme-auth/SKILL.md",
+      "computedHash": "0c68e0efe17e3e8f8e2d8d718cd45067590404377a1dcf8ff472d8360336072d"
+    },
+    "pinme-email": {
+      "source": "glitternetwork/pinme",
+      "sourceType": "github",
+      "skillPath": "skills/pinme-email/SKILL.md",
+      "computedHash": "88f2b19b485ee0a8e198b2eab20da198bccef2d3a8eca924a786e5f249744a88"
+    },
+    "pinme-llm": {
+      "source": "glitternetwork/pinme",
+      "sourceType": "github",
+      "skillPath": "skills/pinme-llm/SKILL.md",
+      "computedHash": "46fe4a9592e4670de2a1bee49fc04df614db6324fdd45283d0d501ef747fb73e"
+    },
+    "pinme-r2": {
+      "source": "glitternetwork/pinme",
+      "sourceType": "github",
+      "skillPath": "skills/pinme-r2/SKILL.md",
+      "computedHash": "f1e3608cd70d0318599de8d7db1a67eb49a56697e0cf0954e05c1a518e525162"
+    },
+    "pinme-share": {
+      "source": "glitternetwork/pinme",
+      "sourceType": "github",
+      "skillPath": "skills/pinme-share/SKILL.md",
+      "computedHash": "632df9e7392f3ea6d9c08a5f0623eb6e57fff18b7c8383afbffa100f150829fd"
+    },
+    "pinme-uniwebpay": {
+      "source": "glitternetwork/pinme",
+      "sourceType": "github",
+      "skillPath": "skills/pinme-uniwebpay/SKILL.md",
+      "computedHash": "290b9cefc9cc7db9a8f8c252ade50232a62624a3cdaf5b7aa984b94c7f7c0ad5"
+    }
+  }
+}

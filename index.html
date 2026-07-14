@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static AList</title>
+    <style>
+/* ===== CSS Variables & Themes ===== */
+:root {
+    --bg-primary: #f5f6fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f0f1f5;
+    --bg-hover: #e8eaf0;
+    --bg-active: #dbeafe;
+    --text-primary: #1a1a2e;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --border-color: #e5e7eb;
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --danger-color: #ef4444;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --header-bg: #ffffff;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --transition: all 0.2s ease;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-tertiary: #16162a;
+    --bg-hover: #252540;
+    --bg-active: #1e3a5f;
+    --text-primary: #e4e4e7;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --border-color: #27273a;
+    --accent-color: #60a5fa;
+    --accent-hover: #3b82f6;
+    --header-bg: #1a1a2e;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: var(--transition);
+}
+
+/* ===== Header ===== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent-color);
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--bg-tertiary);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.header-right {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.icon-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* ===== Toolbar ===== */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+.bc-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.bc-item:hover {
+    background: var(--bg-hover);
+    color: var(--accent-color);
+}
+
+.bc-item:not(:last-child)::after {
+    content: "/";
+    margin-left: 8px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.bc-item.active {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.search-box {
+    position: relative;
+    width: 280px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* ===== File List Header ===== */
+.file-list-header {
+    display: grid;
+    grid-template-columns: 1fr 120px 160px;
+    gap: 12px;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    position: sticky;
+    top: 61px;
+    z-index: 90;
+}
+
+/* ===== File List ===== */
+.file-list {
+    padding: 4px 12px 24px;
+}
+
+.file-item {
+    display: grid;
+    grid-template-columns: 1fr 120px 160px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    margin: 2px 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.file-item:hover {
+    background: var(--bg-hover);
+}
+
+.file-item.active {
+    background: var(--bg-active);
+}
+
+.file-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.file-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.file-icon.folder {
+    background: rgba(251,191,36,0.15);
+    color: #f59e0b;
+}
+
+.file-icon.video { background: rgba(239,68,68,0.1); color: #ef4444; }
+.file-icon.audio { background: rgba(139,92,246,0.1); color: #8b5cf6; }
+.file-icon.image { background: rgba(16,185,129,0.1); color: #10b981; }
+.file-icon.pdf { background: rgba(239,68,68,0.1); color: #ef4444; }
+.file-icon.doc { background: rgba(59,130,246,0.1); color: #3b82f6; }
+.file-icon.xls { background: rgba(16,185,129,0.1); color: #10b981; }
+.file-icon.ppt { background: rgba(245,158,11,0.1); color: #f59e0b; }
+.file-icon.archive { background: rgba(107,114,128,0.1); color: #6b7280; }
+.file-icon.code { background: rgba(59,130,246,0.1); color: #3b82f6; }
+.file-icon.text { background: rgba(107,114,128,0.1); color: #6b7280; }
+.file-icon.exe { background: rgba(107,114,128,0.1); color: #6b7280; }
+.file-icon.torrent { background: rgba(16,185,129,0.1); color: #10b981; }
+.file-icon.iso { background: rgba(107,114,128,0.1); color: #6b7280; }
+.file-icon.file { background: rgba(107,114,128,0.1); color: #6b7280; }
+
+.file-info {
+    min-width: 0;
+}
+
+.file-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.file-size, .file-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* ===== Grid View ===== */
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    padding: 16px;
+}
+
+.grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 12px;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition);
+    animation: fadeIn 0.2s ease;
+}
+
+.grid-item:hover {
+    background: var(--bg-hover);
+    transform: translateY(-2px);
+}
+
+.grid-item .file-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.grid-item .file-title {
+    text-align: center;
+    font-size: 13px;
+    max-width: 100%;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    color: var(--text-muted);
+    gap: 16px;
+}
+
+.empty-state p {
+    font-size: 15px;
+}
+
+/* ===== README Panel ===== */
+.readme-panel {
+    margin: 0 24px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.readme-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.readme-content {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.readme-content h1, .readme-content h2, .readme-content h3 {
+    margin: 20px 0 12px;
+    color: var(--text-primary);
+}
+
+.readme-content h1 { font-size: 22px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+.readme-content h2 { font-size: 18px; }
+.readme-content h3 { font-size: 15px; }
+
+.readme-content p { margin: 10px 0; }
+.readme-content a { color: var(--accent-color); text-decoration: none; }
+.readme-content a:hover { text-decoration: underline; }
+.readme-content code {
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "SF Mono", Monaco, monospace;
+    font-size: 13px;
+}
+.readme-content pre {
+    background: var(--bg-tertiary);
+    padding: 16px;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin: 12px 0;
+}
+.readme-content pre code { background: none; padding: 0; }
+.readme-content ul, .readme-content ol { margin: 10px 0; padding-left: 24px; }
+.readme-content li { margin: 4px 0; }
+.readme-content blockquote {
+    border-left: 4px solid var(--accent-color);
+    padding-left: 16px;
+    margin: 12px 0;
+    color: var(--text-secondary);
+}
+.readme-content img { max-width: 100%; border-radius: var(--radius); }
+.readme-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+.readme-content th, .readme-content td {
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    text-align: left;
+}
+.readme-content th {
+    background: var(--bg-tertiary);
+    font-weight: 600;
+}
+
+/* ===== Preview Modal ===== */
+.preview-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-modal.active { display: flex; }
+
+.preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+}
+
+.preview-content {
+    position: relative;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    width: 90vw;
+    max-width: 900px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.2s ease;
+    overflow: hidden;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.preview-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.preview-close:hover {
+    background: var(--bg-hover);
+    color: var(--danger-color);
+}
+
+.preview-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.preview-btn:hover {
+    background: var(--bg-hover);
+    color: var(--accent-color);
+}
+
+.preview-body {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+.preview-body img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: var(--radius);
+}
+
+.preview-body video, .preview-body audio {
+    max-width: 100%;
+    border-radius: var(--radius);
+}
+
+.preview-body pre {
+    width: 100%;
+    background: var(--bg-tertiary);
+    padding: 16px;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    font-family: "SF Mono", Monaco, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ===== Footer ===== */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--bg-secondary);
+}
+
+.footer a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* ===== Preview iframe (PDF) ===== */
+.preview-body iframe {
+    width: 100%;
+    height: 70vh;
+    min-height: 400px;
+    border: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .header { padding: 10px 16px; }
+    .toolbar { padding: 10px 16px; }
+    .search-box { width: 100%; order: -1; }
+    .file-list-header { display: none; }
+    .file-item {
+        grid-template-columns: 1fr auto;
+        padding: 12px;
+    }
+    .file-date { display: none; }
+    .file-size { font-size: 12px; }
+    .readme-panel { margin: 0 12px 16px; }
+    .footer { flex-direction: column; gap: 4px; text-align: center; }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 4px; opacity: 0.5; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3f3f5a; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #52527a; }
+
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span class="logo-text" id="siteTitle">我的网盘</span>
+                </div>
+                <span class="subtitle" id="siteSubtitle">Static AList</span>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="themeToggle" title="切换主题">
+                    <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="viewToggle" title="切换视图">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <div class="breadcrumb" id="breadcrumb">
+                <span class="bc-item" data-path="">🏠 首页</span>
+            </div>
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="搜索文件...">
+            </div>
+        </div>
+
+        <div class="file-list-header" id="listHeader">
+            <div class="col-name">文件名</div>
+            <div class="col-size">大小</div>
+            <div class="col-date">修改时间</div>
+        </div>
+
+        <div class="file-list" id="fileList">
+            <!-- Dynamic content -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                <polyline points="13 2 13 9 20 9"/>
+            </svg>
+            <p>此文件夹为空</p>
+        </div>
+
+        <div class="readme-panel" id="readmePanel" style="display:none;">
+            <div class="readme-header">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <span>README.md</span>
+            </div>
+            <div class="readme-content" id="readmeContent"></div>
+        </div>
+    </div>
+
+    <div class="preview-modal" id="previewModal">
+        <div class="preview-overlay" id="previewOverlay"></div>
+        <div class="preview-content">
+            <div class="preview-header">
+                <span id="previewTitle">预览</span>
+                <div class="preview-actions">
+                    <a id="previewDownload" class="preview-btn" href="#" download title="下载">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </a>
+                    <button class="preview-close" id="previewClose">&times;</button>
+                </div>
+            </div>
+            <div class="preview-body" id="previewBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <span>Generated by <a href="https://github.com" target="_blank">StaticAlistGen</a></span>
+        <span id="fileCount">0 items</span>
+    </footer>
+
+    <script>
+// ===== Static AList App =====
+(function() {
+    'use strict';
+
+    // ===== Config =====
+    const CONFIG = {"renderReadme":true,"siteSubtitle":"Power By ...","siteTitle":"202","theme":0};
+    let fileData = null;
+    let currentPath = '';
+    let viewMode = 'list'; // 'list' or 'grid'
+    let currentTheme = 'auto';
+
+    // ===== Icons =====
+    const ICONS = {
+        folder: '📁',
+        video: '🎬',
+        audio: '🎵',
+        image: '🖼️',
+        pdf: '📄',
+        doc: '📝',
+        xls: '📊',
+        ppt: '📽️',
+        archive: '📦',
+        code: '💻',
+        text: '📃',
+        exe: '⚙️',
+        torrent: '🔽',
+        iso: '💿',
+        file: '📎'
+    };
+
+    // ===== DOM Elements =====
+    const $ = id => document.getElementById(id);
+    const fileList = $('fileList');
+    const breadcrumb = $('breadcrumb');
+    const searchInput = $('searchInput');
+    const emptyState = $('emptyState');
+    const readmePanel = $('readmePanel');
+    const readmeContent = $('readmeContent');
+    const previewModal = $('previewModal');
+    const previewBody = $('previewBody');
+    const previewTitle = $('previewTitle');
+    const previewDownload = $('previewDownload');
+    const fileCount = $('fileCount');
+    const listHeader = $('listHeader');
+
+    // ===== Theme =====
+    function initTheme() {
+        const saved = localStorage.getItem('salist-theme');
+        currentTheme = saved || (CONFIG.theme === 1 ? 'dark' : CONFIG.theme === 2 ? 'light' : 'auto');
+        applyTheme();
+    }
+
+    function applyTheme() {
+        let theme = currentTheme;
+        if (theme === 'auto') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('salist-theme', currentTheme);
+    }
+
+    function toggleTheme() {
+        const themes = ['auto', 'dark', 'light'];
+        const idx = themes.indexOf(currentTheme);
+        currentTheme = themes[(idx + 1) % themes.length];
+        applyTheme();
+    }
+
+    // ===== Data Loading =====
+    async function loadData() {
+        try {
+            if (window.__DATA__) {
+                fileData = window.__DATA__;
+            } else {
+                const resp = await fetch('data.json');
+                fileData = await resp.json();
+            }
+            $('siteTitle').textContent = fileData.site_title || CONFIG.siteTitle || '我的网盘';
+            $('siteSubtitle').textContent = fileData.site_subtitle || CONFIG.siteSubtitle || 'Static AList';
+            renderCurrent();
+        } catch (e) {
+            fileList.innerHTML = '<div class="empty-state"><p>无法加载数据文件</p></div>';
+        }
+    }
+
+    // ===== Navigation =====
+    function getNodeByPath(path) {
+        if (!path) return fileData;
+        const parts = path.split('/').filter(Boolean);
+        let node = fileData;
+        for (const part of parts) {
+            const items = node.items || [];
+            node = items.find(i => i.name === part && i.is_dir);
+            if (!node) return null;
+        }
+        return node;
+    }
+
+    function navigateTo(path) {
+        currentPath = path;
+        renderCurrent();
+    }
+
+    function goUp() {
+        if (!currentPath) return;
+        const parts = currentPath.split('/').filter(Boolean);
+        parts.pop();
+        navigateTo(parts.join('/'));
+    }
+
+    // ===== Rendering =====
+    function renderCurrent() {
+        const node = getNodeByPath(currentPath);
+        if (!node) return;
+
+        const items = node.items || [];
+        const searchTerm = searchInput.value.toLowerCase().trim();
+
+        let filtered = items;
+        if (searchTerm) {
+            filtered = items.filter(i => i.name.toLowerCase().includes(searchTerm));
+        }
+
+        filtered.sort((a, b) => {
+            if (a.is_dir !== b.is_dir) return b.is_dir - a.is_dir;
+            return a.name.localeCompare(b.name);
+        });
+
+        renderBreadcrumb();
+        renderItems(filtered);
+        renderReadme(node);
+        fileCount.textContent = `${items.length} 个项目`;
+    }
+
+    function renderBreadcrumb() {
+        const parts = currentPath.split('/').filter(Boolean);
+        let html = '<span class="bc-item" data-path="">🏠 首页</span>';
+        let pathSoFar = '';
+
+        for (let i = 0; i < parts.length; i++) {
+            pathSoFar += (pathSoFar ? '/' : '') + parts[i];
+            const isLast = i === parts.length - 1;
+            html += `<span class="bc-item ${isLast ? 'active' : ''}" data-path="${pathSoFar}">${escapeHtml(parts[i])}</span>`;
+        }
+
+        breadcrumb.innerHTML = html;
+
+        breadcrumb.querySelectorAll('.bc-item').forEach(el => {
+            el.addEventListener('click', () => navigateTo(el.dataset.path));
+        });
+    }
+
+    function renderItems(items) {
+        if (items.length === 0) {
+            fileList.style.display = 'none';
+            listHeader.style.display = 'none';
+            emptyState.style.display = 'flex';
+            return;
+        }
+
+        fileList.style.display = viewMode === 'grid' ? 'grid' : 'block';
+        listHeader.style.display = viewMode === 'grid' ? 'none' : 'grid';
+        emptyState.style.display = 'none';
+
+        if (viewMode === 'grid') {
+            fileList.className = 'file-grid';
+            fileList.innerHTML = items.map(item => `
+                <div class="grid-item" data-path="${item.path}" data-isdir="${item.is_dir}">
+                    <div class="file-icon ${item.icon} ${item.is_dir ? 'folder' : ''}">${ICONS[item.icon] || ICONS.file}</div>
+                    <div class="file-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+                </div>
+            `).join('');
+        } else {
+            fileList.className = 'file-list';
+            fileList.innerHTML = items.map(item => `
+                <div class="file-item" data-path="${item.path}" data-isdir="${item.is_dir}">
+                    <div class="file-name">
+                        <div class="file-icon ${item.icon} ${item.is_dir ? 'folder' : ''}">${ICONS[item.icon] || ICONS.file}</div>
+                        <div class="file-info">
+                            <div class="file-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+                            ${item.is_dir && item.child_count ? `<div class="file-meta">${item.child_count} 个项目</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="file-size">${item.size_str}</div>
+                    <div class="file-date">${item.modified}</div>
+                </div>
+            `).join('');
+        }
+
+        fileList.querySelectorAll('.file-item, .grid-item').forEach(el => {
+            el.addEventListener('click', () => {
+                const path = el.dataset.path;
+                const isDir = el.dataset.isdir === 'true';
+                if (isDir) {
+                    navigateTo(path);
+                } else {
+                    previewFile(path);
+                }
+            });
+        });
+    }
+
+    function renderReadme(node) {
+        if (!CONFIG.renderReadme) {
+            readmePanel.style.display = 'none';
+            return;
+        }
+
+        const readmeItem = (node.items || []).find(i => 
+            i.name.toLowerCase() === 'readme.md' || i.name.toLowerCase() === 'readme'
+        );
+
+        if (!readmeItem) {
+            readmePanel.style.display = 'none';
+            return;
+        }
+
+        readmePanel.style.display = 'block';
+        readmeContent.innerHTML = '<p style="color:var(--text-muted)">README.md (静态模式下需手动嵌入内容)</p>';
+    }
+
+    // ===== Preview =====
+    function previewFile(path) {
+        const node = findItemByPath(path);
+        if (!node) return;
+
+        const ext = path.split('.').pop().toLowerCase();
+        previewTitle.textContent = node.name;
+        previewBody.innerHTML = '';
+        previewBody.style.padding = '';
+
+        const fileUrl = 'files/' + encodePath(path);
+
+        // Set download link for all files
+        previewDownload.href = fileUrl;
+        previewDownload.download = node.name;
+        previewDownload.style.display = 'flex';
+
+        if (['jpg','jpeg','png','gif','webp','svg'].includes(ext)) {
+            previewBody.innerHTML = `<img src="${fileUrl}" alt="${escapeHtml(node.name)}">`;
+        } else if (['mp4','webm','ogg'].includes(ext)) {
+            previewBody.innerHTML = `<video controls src="${fileUrl}"></video>`;
+        } else if (['mp3','wav','flac','aac','ogg'].includes(ext)) {
+            previewBody.innerHTML = `<audio controls src="${fileUrl}"></audio>`;
+        } else if (ext === 'pdf') {
+            previewBody.style.padding = '0';
+            previewBody.innerHTML = `<iframe src="${fileUrl}" type="application/pdf"></iframe>`;
+        } else if (['txt','md','json','xml','html','css','js','py','c','cpp','h','java','go','rs','php','ts'].includes(ext)) {
+            fetch(fileUrl)
+                .then(r => r.text())
+                .then(text => {
+                    previewBody.innerHTML = `<pre><code>${escapeHtml(text)}</code></pre>`;
+                })
+                .catch(() => {
+                    previewBody.innerHTML = `<p>无法预览此文件</p>`;
+                });
+        } else {
+            previewBody.innerHTML = `
+                <div style="text-align:center;color:var(--text-muted)">
+                    <div style="font-size:48px;margin-bottom:16px">${ICONS[node.icon] || ICONS.file}</div>
+                    <p>此文件类型不支持在线预览</p>
+                    <a href="${fileUrl}" download style="display:inline-block;margin-top:16px;padding:10px 20px;background:var(--accent-color);color:white;border-radius:var(--radius);text-decoration:none;">下载文件</a>
+                </div>
+            `;
+        }
+
+        previewModal.classList.add('active');
+    }
+
+    function findItemByPath(path) {
+        const parts = path.split('/').filter(Boolean);
+        let node = fileData;
+        for (const part of parts) {
+            const items = node.items || [];
+            node = items.find(i => i.name === part);
+            if (!node) return null;
+        }
+        return node;
+    }
+
+    function closePreview() {
+        previewModal.classList.remove('active');
+        previewBody.innerHTML = '';
+        previewBody.style.padding = '';
+    }
+
+    // ===== Utilities =====
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function encodePath(path) {
+        return path.split('/').map(encodeURIComponent).join('/');
+    }
+
+    // ===== Event Listeners =====
+    $('themeToggle').addEventListener('click', toggleTheme);
+
+    $('viewToggle').addEventListener('click', () => {
+        viewMode = viewMode === 'list' ? 'grid' : 'list';
+        renderCurrent();
+    });
+
+    $('previewClose').addEventListener('click', closePreview);
+    $('previewOverlay').addEventListener('click', closePreview);
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closePreview();
+    });
+
+    searchInput.addEventListener('input', () => renderCurrent());
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (currentTheme === 'auto') applyTheme();
+    });
+
+    // ===== Init =====
+    initTheme();
+    loadData();
+})();
+
+    </script>
+<script>window.__DATA__ = {"is_dir":true,"items":[{"child_count":6,"children":[{"child_count":5,"children":[{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:04","name":"高中新课程学习指导 化学 必修 第一册 配人教版.7z","path":"学习指导/化学/高中新课程学习指导 化学 必修 第一册 配人教版.7z","size":29028205,"size_str":"27.68 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:05","name":"高中新课程学习指导 化学 必修 第二册 配人教版.7z","path":"学习指导/化学/高中新课程学习指导 化学 必修 第二册 配人教版.7z","size":34015121,"size_str":"32.44 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:05","name":"高中新课程学习指导 化学 选择性必修1 化学反应原理 配人教版.7z","path":"学习指导/化学/高中新课程学习指导 化学 选择性必修1 化学反应原理 配人教版.7z","size":27588943,"size_str":"26.31 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:05","name":"高中新课程学习指导 化学 选择性必修2 物质结构与性质 配人教版.7z","path":"学习指导/化学/高中新课程学习指导 化学 选择性必修2 物质结构与性质 配人教版.7z","size":20542535,"size_str":"19.59 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:05","name":"高中新课程学习指导 化学 选择性必修3 有机化学基础 配人教版.7z","path":"学习指导/化学/高中新课程学习指导 化学 选择性必修3 有机化学基础 配人教版.7z","size":47770360,"size_str":"45.56 MB"}],"icon":"file","is_dir":true,"modified":"2026-07-14 10:06","name":"化学","path":"学习指导/化学","size":0,"size_str":"-"},{"child_count":5,"children":[{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:08","name":"高中新课程学习指导 数学 必修 第一册 配人教A版.7z","path":"学习指导/数学/高中新课程学习指导 数学 必修 第一册 配人教A版.7z","size":51363437,"size_str":"48.98 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:08","name":"高中新课程学习指导 数学 必修 第二册 配人教A版.7z","path":"学习指导/数学/高中新课程学习指导 数学 必修 第二册 配人教A版.7z","size":49552910,"size_str":"47.26 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:08","name":"高中新课程学习指导 数学 选择性必修第一册 配人教A版.7z","path":"学习指导/数学/高中新课程学习指导 数学 选择性必修第一册 配人教A版.7z","size":25974649,"size_str":"24.77 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:08","name":"高中新课程学习指导 数学 选择性必修第三册 配人教A版.7z","path":"学习指导/数学/高中新课程学习指导 数学 选择性必修第三册 配人教A版.7z","size":17938274,"size_str":"17.11 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:08","name":"高中新课程学习指导 数学 选择性必修第二册 配人教A版.7z","path":"学习指导/数学/高中新课程学习指导 数学 选择性必修第二册 配人教A版.7z","size":16586503,"size_str":"15.82 MB"}],"icon":"file","is_dir":true,"modified":"2026-07-14 10:08","name":"数学","path":"学习指导/数学","size":0,"size_str":"-"},{"child_count":6,"children":[{"icon":"archive","is_dir":false,"modified":"2026-07-14 09:59","name":"高中新课程学习指导 物理 必修 第一册 配人教版.7z","path":"学习指导/物理/高中新课程学习指导 物理 必修 第一册 配人教版.7z","size":43853193,"size_str":"41.82 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:00","name":"高中新课程学习指导 物理 必修 第三册 配人教版.7z","path":"学习指导/物理/高中新课程学习指导 物理 必修 第三册 配人教版.7z","size":66732266,"size_str":"63.64 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 09:58","name":"高中新课程学习指导 物理 必修 第二册 配人教版.7z","path":"学习指导/物理/高中新课程学习指导 物理 必修 第二册 配人教版.7z","size":37071157,"size_str":"35.35 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:01","name":"高中新课程学习指导 物理 选择性必修第一册 配人教版.7z","path":"学习指导/物理/高中新课程学习指导 物理 选择性必修第一册 配人教版.7z","size":31266003,"size_str":"29.82 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:02","name":"高中新课程学习指导 物理 选择性必修第三册 配人教版.7z","path":"学习指导/物理/高中新课程学习指导 物理 选择性必修第三册 配人教版.7z","size":34447417,"size_str":"32.85 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:02","name":"高中新课程学习指导 物理 选择性必修第二册 配人教版.7z","path":"学习指导/物理/高中新课程学习指导 物理 选择性必修第二册 配人教版.7z","size":39689475,"size_str":"37.85 MB"}],"icon":"file","is_dir":true,"modified":"2026-07-14 10:02","name":"物理","path":"学习指导/物理","size":0,"size_str":"-"},{"child_count":5,"children":[{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:07","name":"高中新课程学习指导 生物学 必修1 分子与细胞 配人教版.7z","path":"学习指导/生物/高中新课程学习指导 生物学 必修1 分子与细胞 配人教版.7z","size":39885307,"size_str":"38.04 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:07","name":"高中新课程学习指导 生物学 必修2 遗传与进化 配人教版.7z","path":"学习指导/生物/高中新课程学习指导 生物学 必修2 遗传与进化 配人教版.7z","size":36930205,"size_str":"35.22 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:07","name":"高中新课程学习指导 生物学 选择性必修1 稳态与调节 配人教版.7z","path":"学习指导/生物/高中新课程学习指导 生物学 选择性必修1 稳态与调节 配人教版.7z","size":25106646,"size_str":"23.94 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:07","name":"高中新课程学习指导 生物学 选择性必修2 生物与环境 配人教版.7z","path":"学习指导/生物/高中新课程学习指导 生物学 选择性必修2 生物与环境 配人教版.7z","size":19764380,"size_str":"18.85 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:07","name":"高中新课程学习指导 生物学 选择性必修3 生物技术与工程 配人教版.7z","path":"学习指导/生物/高中新课程学习指导 生物学 选择性必修3 生物技术与工程 配人教版.7z","size":27110089,"size_str":"25.85 MB"}],"icon":"file","is_dir":true,"modified":"2026-07-14 10:07","name":"生物","path":"学习指导/生物","size":0,"size_str":"-"},{"child_count":0,"children":[],"icon":"file","is_dir":true,"modified":"2026-07-13 21:14","name":"英语","path":"学习指导/英语","size":0,"size_str":"-"},{"child_count":4,"children":[{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:03","name":"高中新课程学习指导 语文 必修 下册 配人教版.7z","path":"学习指导/语文/高中新课程学习指导 语文 必修 下册 配人教版.7z","size":22319934,"size_str":"21.29 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:03","name":"高中新课程学习指导 语文 选择性必修上册 配人教版.7z","path":"学习指导/语文/高中新课程学习指导 语文 选择性必修上册 配人教版.7z","size":15599562,"size_str":"14.88 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:03","name":"高中新课程学习指导 语文 选择性必修下册 配人教版.7z","path":"学习指导/语文/高中新课程学习指导 语文 选择性必修下册 配人教版.7z","size":18259925,"size_str":"17.41 MB"},{"icon":"archive","is_dir":false,"modified":"2026-07-14 10:03","name":"高中新课程学习指导 语文 选择性必修中册 配人教版.7z","path":"学习指导/语文/高中新课程学习指导 语文 选择性必修中册 配人教版.7z","size":17058676,"size_str":"16.27 MB"}],"icon":"file","is_dir":true,"modified":"2026-07-14 10:04","name":"语文","path":"学习指导/语文","size":0,"size_str":"-"}],"icon":"file","is_dir":true,"modified":"2026-07-13 21:15","name":"学习指导","path":"学习指导","size":0,"size_str":"-"},{"child_count":15,"children":[{"icon":"pdf","is_dir":false,"modified":"2026-04-12 23:27","name":"功与功率（第一节）.pdf","path":"物理/功与功率（第一节）.pdf","size":3719287,"size_str":"3.55 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-04-12 23:27","name":"功与功率（第三节）.pdf","path":"物理/功与功率（第三节）.pdf","size":2573362,"size_str":"2.45 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-04-12 23:27","name":"功与功率（第二节）.pdf","path":"物理/功与功率（第二节）.pdf","size":1130737,"size_str":"1.08 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-04-12 23:27","name":"功与功率，重力势能习题课.pdf","path":"物理/功与功率，重力势能习题课.pdf","size":1385235,"size_str":"1.32 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-04-28 01:15","name":"功能关系与能量守恒定律（修改版）.pdf","path":"物理/功能关系与能量守恒定律（修改版）.pdf","size":2310989,"size_str":"2.20 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-04-12 23:27","name":"动能定理（第一节）.pdf","path":"物理/动能定理（第一节）.pdf","size":1090010,"size_str":"1.04 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-05-21 22:37","name":"库仑力（相似三角形解决电摆问题）.pdf","path":"物理/库仑力（相似三角形解决电摆问题）.pdf","size":217263,"size_str":"212.17 KB"},{"icon":"doc","is_dir":false,"modified":"2026-06-19 09:28","name":"抛体运动.docx","path":"物理/抛体运动.docx","size":1567642,"size_str":"1.50 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-05-11 00:32","name":"机械能守恒定律习题课.pdf","path":"物理/机械能守恒定律习题课.pdf","size":1085302,"size_str":"1.04 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-05-04 09:08","name":"河南濮阳市第一高级中学2025-2026学年高一下学期4月月考物理试题.pdf","path":"物理/河南濮阳市第一高级中学2025-2026学年高一下学期4月月考物理试题.pdf","size":4092658,"size_str":"3.90 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-05-08 22:42","name":"电荷.pdf","path":"物理/电荷.pdf","size":635508,"size_str":"620.61 KB"},{"icon":"doc","is_dir":false,"modified":"2026-05-21 22:37","name":"第三次质量检测高中物理考点总结（参考）.docx","path":"物理/第三次质量检测高中物理考点总结（参考）.docx","size":12329,"size_str":"12.04 KB"},{"icon":"pdf","is_dir":false,"modified":"2026-06-19 09:29","name":"第六章 圆周运动复习卷(3).pdf","path":"物理/第六章 圆周运动复习卷(3).pdf","size":2521101,"size_str":"2.40 MB"},{"icon":"pdf","is_dir":false,"modified":"2026-04-26 23:08","name":"虚功原理.pdf","path":"物理/虚功原理.pdf","size":522617,"size_str":"510.37 KB"},{"icon":"pdf","is_dir":false,"modified":"2026-04-12 23:27","name":"重力势能.pdf","path":"物理/重力势能.pdf","size":3258024,"size_str":"3.11 MB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:32","name":"物理","path":"物理","size":0,"size_str":"-"},{"child_count":3,"children":[{"child_count":6,"children":[{"child_count":6,"children":[{"child_count":3,"children":[{"icon":"pdf","is_dir":false,"modified":"2025-10-08 10:45","name":"How to start a conversation_ 8 tips for...pdf","path":"英语/新未来大学英语读写译1/unit 1/Extensive reading materials/How to start a conversation_ 8 tips for...pdf","size":2864408,"size_str":"2.73 MB"},{"icon":"ppt","is_dir":false,"modified":"2025-11-08 17:06","name":"Unit 1 Text A 课后作文范文.pptx","path":"英语/新未来大学英语读写译1/unit 1/Extensive reading materials/Unit 1 Text A 课后作文范文.pptx","size":54947,"size_str":"53.66 KB"},{"icon":"pdf","is_dir":false,"modified":"2025-10-15 21:11","name":"Will Traditional Colleges ... .pdf","path":"英语/新未来大学英语读写译1/unit 1/Extensive reading materials/Will Traditional Colleges ... .pdf","size":718804,"size_str":"701.96 KB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"Extensive reading materials","path":"英语/新未来大学英语读写译1/unit 1/Extensive reading materials","size":0,"size_str":"-"},{"icon":"ppt","is_dir":false,"modified":"2025-10-09 20:26","name":"Language points in Episode 1 on P8-9.pptx","path":"英语/新未来大学英语读写译1/unit 1/Language points in Episode 1 on P8-9.pptx","size":123500,"size_str":"120.61 KB"},{"icon":"ppt","is_dir":false,"modified":"2025-09-09 18:00","name":"W1.pptx","path":"英语/新未来大学英语读写译1/unit 1/W1.pptx","size":3689237,"size_str":"3.52 MB"},{"icon":"ppt","is_dir":false,"modified":"2025-10-19 21:00","name":"W2.pptx","path":"英语/新未来大学英语读写译1/unit 1/W2.pptx","size":1813101,"size_str":"1.73 MB"},{"icon":"ppt","is_dir":false,"modified":"2025-10-29 20:16","name":"W3 Unit 1 Section 2.pptx","path":"英语/新未来大学英语读写译1/unit 1/W3 Unit 1 Section 2.pptx","size":671678,"size_str":"655.94 KB"},{"icon":"ppt","is_dir":false,"modified":"2025-10-30 06:52","name":"W4 Unit 1 Text A Language points.pptx","path":"英语/新未来大学英语读写译1/unit 1/W4 Unit 1 Text A Language points.pptx","size":1083363,"size_str":"1.03 MB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"unit 1","path":"英语/新未来大学英语读写译1/unit 1","size":0,"size_str":"-"},{"child_count":4,"children":[{"child_count":3,"children":[{"icon":"pdf","is_dir":false,"modified":"2025-11-04 19:33","name":"Culture Shock  International Students.pdf","path":"英语/新未来大学英语读写译1/unit 2/extensive reading/Culture Shock  International Students.pdf","size":1397612,"size_str":"1.33 MB"},{"icon":"pdf","is_dir":false,"modified":"2025-10-26 17:02","name":"How to Politely Correct Someone .pdf","path":"英语/新未来大学英语读写译1/unit 2/extensive reading/How to Politely Correct Someone .pdf","size":530446,"size_str":"518.01 KB"},{"icon":"pdf","is_dir":false,"modified":"2025-11-25 22:42","name":"Phrases for Asking and Giving Opinions.pdf","path":"英语/新未来大学英语读写译1/unit 2/extensive reading/Phrases for Asking and Giving Opinions.pdf","size":562691,"size_str":"549.50 KB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"extensive reading","path":"英语/新未来大学英语读写译1/unit 2/extensive reading","size":0,"size_str":"-"},{"icon":"ppt","is_dir":false,"modified":"2025-11-13 21:35","name":"W5 Unit 2 Section 1.pptx","path":"英语/新未来大学英语读写译1/unit 2/W5 Unit 2 Section 1.pptx","size":2002332,"size_str":"1.91 MB"},{"icon":"ppt","is_dir":false,"modified":"2025-11-23 12:37","name":"W6 Unit 2 section 2 Text A 第一次.pptx","path":"英语/新未来大学英语读写译1/unit 2/W6 Unit 2 section 2 Text A 第一次.pptx","size":2056280,"size_str":"1.96 MB"},{"icon":"ppt","is_dir":false,"modified":"2025-11-23 12:29","name":"W7 Unit 2 section 2 Text A 第二次.pptx","path":"英语/新未来大学英语读写译1/unit 2/W7 Unit 2 section 2 Text A 第二次.pptx","size":163952,"size_str":"160.11 KB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"unit 2","path":"英语/新未来大学英语读写译1/unit 2","size":0,"size_str":"-"},{"child_count":4,"children":[{"icon":"ppt","is_dir":false,"modified":"2025-12-25 21:16","name":"W10 Unit 4 Section 2 Text A periond 1.pptx","path":"英语/新未来大学英语读写译1/unit 4/W10 Unit 4 Section 2 Text A periond 1.pptx","size":1346942,"size_str":"1.28 MB"},{"icon":"ppt","is_dir":false,"modified":"2026-01-03 21:35","name":"W11 Unit 4 Section 2 Text A periond 2.pptx","path":"英语/新未来大学英语读写译1/unit 4/W11 Unit 4 Section 2 Text A periond 2.pptx","size":995212,"size_str":"971.89 KB"},{"icon":"ppt","is_dir":false,"modified":"2025-12-13 12:32","name":"W8 Unit 4 Section1, episode 1.pptx","path":"英语/新未来大学英语读写译1/unit 4/W8 Unit 4 Section1, episode 1.pptx","size":5775902,"size_str":"5.51 MB"},{"icon":"ppt","is_dir":false,"modified":"2025-12-25 20:54","name":"W9 Unit 4 Section1, episode 2.pptx","path":"英语/新未来大学英语读写译1/unit 4/W9 Unit 4 Section1, episode 2.pptx","size":1224819,"size_str":"1.17 MB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"unit 4","path":"英语/新未来大学英语读写译1/unit 4","size":0,"size_str":"-"},{"child_count":3,"children":[{"icon":"pdf","is_dir":false,"modified":"2026-01-01 20:01","name":"2025.6 CET-4第二套.pdf","path":"英语/新未来大学英语读写译1/unit 6/2025.6 CET-4第二套.pdf","size":629697,"size_str":"614.94 KB"},{"icon":"pdf","is_dir":false,"modified":"2025-12-28 12:46","name":"The Life and History of Jesus Christ.pdf","path":"英语/新未来大学英语读写译1/unit 6/The Life and History of Jesus Christ.pdf","size":1199135,"size_str":"1.14 MB"},{"icon":"ppt","is_dir":false,"modified":"2026-01-08 18:26","name":"W12 U6 Section 2 Text A period 1.pptx","path":"英语/新未来大学英语读写译1/unit 6/W12 U6 Section 2 Text A period 1.pptx","size":10491313,"size_str":"10.01 MB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"unit 6","path":"英语/新未来大学英语读写译1/unit 6","size":0,"size_str":"-"},{"icon":"pdf","is_dir":false,"modified":"2025-10-29 18:38","name":"123个常见中国成语英译 - Chinadaily.com.pdf","path":"英语/新未来大学英语读写译1/123个常见中国成语英译 - Chinadaily.com.pdf","size":1372503,"size_str":"1.31 MB"},{"icon":"pdf","is_dir":false,"modified":"2025-11-04 18:46","name":"International_Students_Cultural_and_Social_Experi.pdf","path":"英语/新未来大学英语读写译1/International_Students_Cultural_and_Social_Experi.pdf","size":73978,"size_str":"72.24 KB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"新未来大学英语读写译1","path":"英语/新未来大学英语读写译1","size":0,"size_str":"-"},{"icon":"audio","is_dir":false,"modified":"2026-04-15 17:27","name":"4.15 月考英语听力.mp3","path":"英语/4.15 月考英语听力.mp3","size":6540219,"size_str":"6.24 MB"},{"icon":"ppt","is_dir":false,"modified":"2026-05-06 10:30","name":"比赛类-读后续写5.6.pptx","path":"英语/比赛类-读后续写5.6.pptx","size":16847710,"size_str":"16.07 MB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:31","name":"英语","path":"英语","size":0,"size_str":"-"},{"child_count":7,"children":[{"icon":"doc","is_dir":false,"modified":"2026-06-19 09:28","name":"10组语言优美的经典人物作文素材.docx","path":"语文/10组语言优美的经典人物作文素材.docx","size":10431,"size_str":"10.19 KB"},{"icon":"doc","is_dir":false,"modified":"2026-06-19 09:28","name":"10组高考满分作文成套模板(1).docx","path":"语文/10组高考满分作文成套模板(1).docx","size":12479,"size_str":"12.19 KB"},{"icon":"doc","is_dir":false,"modified":"2026-06-19 09:28","name":"五大主题议论文名人名言精选.docx","path":"语文/五大主题议论文名人名言精选.docx","size":21766,"size_str":"21.26 KB"},{"icon":"doc","is_dir":false,"modified":"2026-06-19 09:28","name":"五组高考专用·中华传统精神作文素材.docx","path":"语文/五组高考专用·中华传统精神作文素材.docx","size":9373,"size_str":"9.15 KB"},{"icon":"doc","is_dir":false,"modified":"2026-02-13 10:57","name":"文心启航-高一语文阅读素养提升材料.docx","path":"语文/文心启航-高一语文阅读素养提升材料.docx","size":266973,"size_str":"260.72 KB"},{"icon":"doc","is_dir":false,"modified":"2026-06-19 09:28","name":"新时代建设成就作文素材.docx","path":"语文/新时代建设成就作文素材.docx","size":7302,"size_str":"7.13 KB"},{"icon":"doc","is_dir":false,"modified":"2026-06-19 09:28","name":"语文作文.docx","path":"语文/语文作文.docx","size":32229,"size_str":"31.47 KB"}],"icon":"file","is_dir":true,"modified":"2026-06-19 09:32","name":"语文","path":"语文","size":0,"size_str":"-"}],"name":".","path":"","render_readme":true,"site_subtitle":"Power By ...","site_title":"202","theme":0};</script>
+</body>
+</html>
